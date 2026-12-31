@@ -33,6 +33,8 @@
   <p><a href="index.html">&larr; Back to portfolio</a></p>
   <h1>Term Life Premium Calculator</h1>
   <p class="muted">Estimates the net premium for level term life insurance using the Society of Actuaries 2015 Valuation Basic Table.</p>
+  <h2>Question</h2>
+<p>What is a fair net premium for term life insurance, and how does it change with age, sex, smoking status and term?</p>
 
   <form id="form">
     <label>Sex <select id="sex"><option value="M">Male</option><option value="F">Female</option></select></label>
@@ -56,6 +58,30 @@
       <tbody id="rows"></tbody>
     </table></div>
   </div>
+
+<h2>Tools</h2>
+<p>R (Positron), JavaScript, HTML, GitHub Pages</p>
+
+<h2>How I used AI</h2>
+<p>I used Claude to explain the actuarial concepts and to write the R code and web calculator. I downloaded the SOA tables, ran the code, checked results and published the page.</p>
+
+<h2>How I checked it</h2>
+<ul>
+  <li>Ran a 3-year example with practice death rates in R</li>
+  <li>Recalculated each year by hand and matched R: $95.24, $99.67, $103.44</li>
+  <li>Compared the web page with R using SOA rates (male nonsmoker, age 20, 3 years, $100,000, 5%): both gave a single premium of $158.41 and an annual premium of $55.43</li>
+</ul>
+
+<h2>What I learned</h2>
+<ul>
+  <li>My first hand calculation was too high in years 2 and 3 because I left out the chance of being alive at the start of the year.</li>
+  <li>Smokers generally have higher death rates than nonsmokers, especially at older ages, so their premiums are higher. Older smokers also have higher rates than younger smokers.</li>
+</ul>
+
+<h2>Next Steps</h2>
+<ul>
+  <li>Add a chart of premium by issue age</li>
+</ul>
 
   <h2>Method</h2>
   <p>The annual premium follows the equivalence principle: the expected present value of premiums equals the expected present value of claims. Claims are paid at the end of the year of death. Premiums are paid at the start of each year while the insured is alive.</p>
